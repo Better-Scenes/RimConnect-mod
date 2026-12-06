@@ -12,11 +12,11 @@
 	<GenerateDependencyFile>false</GenerateDependencyFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <OutputPath>$(RIMWORLD_BASE_PATH)\Mods\RimConnect\1.6\Assemblies</OutputPath>
+    <OutputPath>$(RIMWORLD_BASE_PATH)\Mods\RimConnect\1.7\Assemblies</OutputPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>none</DebugType>
-    <OutputPath>$(RIMWORLD_BASE_PATH)\Mods\RimConnect\1.6\Assemblies</OutputPath>
+    <OutputPath>$(RIMWORLD_BASE_PATH)\Mods\RimConnect\1.7\Assemblies</OutputPath>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="RestSharp" Version="106.15.0" />
