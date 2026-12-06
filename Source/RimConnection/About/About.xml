@@ -6,7 +6,7 @@
     https://github.com/Better-Scenes/RimConnect-mod
   </url>
   <supportedVersions>
-	  <li>1.6</li>
+	  <li>1.7</li>
   </supportedVersions>
   <packageId>betterscenes.rimconnect</packageId>
   <modDependencies>
@@ -22,12 +22,14 @@
     <li>Ludeon.RimWorld.Royalty</li>
     <li>Ludeon.RimWorld.Ideology</li>
     <li>Ludeon.RimWorld.Biotech</li>
+	<li>Ludeon.RimWorld.Anomaly</li>
+	<li>Ludeon.RimWorld.Odyssey</li>
     <li>brrainz.harmony</li>
     <li>rwmt.Multiplayer</li>
   </loadAfter>
   <description>Twitch integration with RimConnect extension 
   
-Version 1.6.0
+Version 1.7.0
 
 === ABOUT ===
 
