@@ -10,6 +10,7 @@
     <FileVersion>1.0.0.0</FileVersion>
 	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 	<GenerateDependencyFile>false</GenerateDependencyFile>
+	<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <OutputPath>$(RIMWORLD_BASE_PATH)\Mods\RimConnect\1.7\Assemblies</OutputPath>
