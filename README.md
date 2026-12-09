@@ -48,6 +48,40 @@ The mod does nothing visible until it has a secret from a RimConnect server, pas
 
 The server and the extension are private repositories. If you have access, both run on your machine without Twitch: start each with `yarn dev:local`, copy the secret from http://localhost:8081/config.html?role=broadcaster into a Debug build of the mod, and buy things from the store as a test viewer. Without access you can build the mod and check it loads cleanly, and a maintainer will test the rest on your pull request.
 
+## Releasing
+
+A release is an upload of the built mod folder to the [Steam Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=1880784338). Steam only lets the account that created the item update it, which is InfinitySamurai's. Anyone can prepare the folder; the owner uploads it.
+
+1. **Set the version.** `About/Manifest.xml` has `<version>`, and the description in `About/About.xml` ends with the same number.
+2. **Build in Release, into an empty folder.** Delete `Mods\RimConnect` from your RimWorld folder first, then:
+
+    ```
+    dotnet build Source/RimConnection/RimConnection.csproj -c Release
+    ```
+
+    A Release build talks to the live server. A Debug build talks to `localhost` and must never be uploaded.
+
+3. **Add the assemblies for the older game version.** The build only makes the folder for the current version (`1.7`). The upload replaces everything on the Workshop, so players still on 1.6 lose the mod unless `1.6\Assemblies` is in the folder too. Copy it from the copy Steam has installed for you:
+
+    ```
+    <Steam library>\steamapps\workshop\content\294100\1880784338\1.6
+    ```
+
+4. **Check the folder.** It should hold exactly this:
+
+    ```
+    1.6/Assemblies/   0MultiplayerAPI.dll  RestSharp.dll  RimConnection.dll
+    1.7/Assemblies/   0MultiplayerAPI.dll  RestSharp.dll  RimConnection.dll
+    About/            About.xml  Manifest.xml  Preview.png  PublishedFileId.txt
+    Defs/  Languages/  LoadFolders.xml
+    ```
+
+    `PublishedFileId.txt` is what makes the upload update the existing item. Without it Steam creates a new one.
+
+5. **Try it.** Start the game normally with this local copy active (not the Workshop one) and your own secret in the mod settings. The log should say `Successfully authenticated with server!` and `Provided a total of N valid commands to the server`.
+6. **Upload.** With Steam running as the owner and Development mode on, open Mods, select the local RimConnect and use the upload button. [The RimWorld wiki](https://rimworldwiki.com/wiki/Modding_Tutorials/Distribution) has screenshots.
+7. **Afterwards.** Add an entry to the [changelog](https://github.com/Better-Scenes/RimConnect-mod/wiki/Changelog) and tag the commit that was released.
+
 ## How the code is laid out
 
 -   `Actions/`: everything a viewer can trigger. Each action implements `IAction` and is registered in `ActionList.cs`.
