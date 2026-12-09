@@ -1,0 +1,26 @@
+name: Checks
+
+on:
+    pull_request:
+    push:
+        branches:
+            - master
+
+jobs:
+    test:
+        name: Build and test
+        # Windows, because that is where the mod is built and the project file uses Windows paths
+        runs-on: windows-latest
+
+        env:
+            # The build writes the mod into <RIMWORLD_BASE_PATH>\Mods\RimConnect. There is no game on
+            # the runner, so this is an empty folder and the in-game tests report themselves skipped.
+            RIMWORLD_BASE_PATH: ${{ github.workspace }}\rimworld
+
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-dotnet@v4
+              with:
+                  dotnet-version: 10.0.x
+            - name: Build the mod and run the tests
+              run: dotnet test --project Tests/RimConnection.Tests.csproj
