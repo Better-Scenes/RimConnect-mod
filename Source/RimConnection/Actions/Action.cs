@@ -19,7 +19,7 @@ namespace RimConnection {
         public string GenerateActionHash(string extraData = "")
         {
             var input = $"{Name}{Description}{Category}{Prefix}{extraData}";
-            var hash = new SHA1Managed().ComputeHash(Encoding.UTF8.GetBytes(input));
+            var hash = SHA1.HashData(Encoding.UTF8.GetBytes(input));
 
             StringBuilder sb = new StringBuilder();
             foreach (byte b in hash) sb.Append(b.ToString("X2"));
