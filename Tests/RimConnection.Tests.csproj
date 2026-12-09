@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>RimConnection.Tests</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- Building the tests builds the mod first, which puts it in the RimWorld Mods folder.
+       So "dotnet test" always tests the source as it stands. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Source\RimConnection\RimConnection.csproj" />
+  </ItemGroup>
+
+</Project>
