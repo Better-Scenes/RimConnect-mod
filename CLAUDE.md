@@ -19,6 +19,7 @@ C# mod for RimWorld. This repository is public; the RimConnect server and Twitch
 
 ## Gotchas
 
+-   Releasing is in the README. Two things go wrong silently: uploading a Debug build, and uploading without `1.6\Assemblies`, which the build does not produce and players on 1.6 need. Only the Workshop item's owner (InfinitySamurai) can upload; uploading is never done by an assistant.
 -   Debug builds talk to `http://localhost:8080`, Release builds to the live server (`Settings/Settings.cs`). Never publish a Debug build to the Workshop.
 -   An action's hash is built from its name, description, category and prefix (`Actions/Action.cs`). The server stores each streamer's custom price and cooldowns against that hash, so rewording any of the four gives the action a new identity and every streamer loses their settings for it.
 -   `Assemblies/` must contain `RestSharp.dll` and `0MultiplayerAPI.dll` beside `RimConnection.dll`. If they are missing the mod loads but every server call throws `TypeLoadException`.
