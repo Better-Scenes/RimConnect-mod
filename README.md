@@ -31,7 +31,7 @@ RimWorld.exe -quicktest -savedatafolder=C:/rimconnect-test
 
 -   `-quicktest` skips the menus and drops you into a small colony.
 -   `-savedatafolder` keeps this run's settings, mod list and saves in a folder of their own, away from your real game. The first time, enable the mods in the Mods menu; the folder remembers.
--   `-Headless` runs the game with no window, for automated checks.
+-   `-Headless` runs the game with no window. It is not a complete stand-in: see [Tests](#tests).
 
 Turn on Options, Development mode for the debug log and the debug actions menu. The log file is `%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`. A healthy start has these two lines (the count depends on your DLC and other mods):
 
@@ -41,6 +41,39 @@ Provided a total of 779 valid commands to the server
 ```
 
 `Unable to Connect to RimConnect server.` means no server answered or the secret was wrong.
+
+## Tests
+
+```
+dotnet test --project Tests/RimConnection.Tests.csproj
+```
+
+This builds the mod into your RimWorld folder, then runs three kinds of test:
+
+-   **Unit tests** of the code with no game in it: the hash that identifies an action, and the packets the command list is sent in.
+-   **A build check:** `1.7/Assemblies` holds the mod and the two libraries it needs and nothing else, and the mod folder has the files RimWorld reads to load it.
+-   **In-game smoke tests:** these start the real game on a small test colony and check that the mod loads without logging an error, signs in, registers its commands, collects a viewer's purchase, and that every command the mod offers runs in the game without an error.
+
+The in-game tests do not need the RimConnect server. `Tests/InGame/StubServer.cs` stands in for it on `http://localhost:8080`, answering the handful of requests the mod makes. They use a save-data folder of their own under `Tests/bin`, so your saves, settings and mod list are not touched.
+
+They need:
+
+-   Windows, with RimWorld at `RIMWORLD_BASE_PATH` and Harmony installed
+-   RimWorld closed, and nothing else listening on port 8080
+-   about seven minutes. A game window opens; leave it alone until the run ends.
+
+Where RimWorld is not installed, as in GitHub Actions, the in-game tests are reported as skipped and the rest still run. To run only the quick ones:
+
+```
+dotnet test --project Tests/RimConnection.Tests.csproj --filter-not-namespace RimConnection.Tests.InGame
+```
+
+Two environment variables change how the in-game tests run:
+
+-   `RIMCONNECT_TEST_KEEP_OPEN=1` leaves the game running afterwards, to look at what the tests did.
+-   `RIMCONNECT_TEST_HEADLESS=1` runs the game with no window. In this mode the game stops ticking after the inspiration commands, so the test that runs every command fails; the others pass.
+
+A test marked `Skip` with an issue number is a known bug. What makes a good test is in [CONTRIBUTING.md](CONTRIBUTING.md#tests).
 
 ## Connecting to a server
 
