@@ -62,6 +62,12 @@ They need:
 -   RimWorld closed, and nothing else listening on port 8080
 -   about seven minutes. A game window opens; leave it alone until the run ends.
 
+A test run leaves a Debug build of the mod in `ModsRimConnect`. A Debug build talks to `http://localhost:8080`, not the live server, so a game started normally afterwards says `Unable to Connect to RimConnect server.` Before you play or stream, build it again in Release:
+
+```
+dotnet build Source/RimConnection/RimConnection.csproj -c Release
+```
+
 Where RimWorld is not installed, as in GitHub Actions, the in-game tests are reported as skipped and the rest still run. To run only the quick ones:
 
 ```

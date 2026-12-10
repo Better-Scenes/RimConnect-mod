@@ -22,6 +22,9 @@ public sealed class GameSession : IAsyncLifetime
 
     public const string Secret = "in-game-test-secret";
 
+    // What the mod logs when the server has accepted its secret (API/RimConnectAPI.cs)
+    private const string SignedInLine = "Successfully authenticated with server!";
+
     private Process? game;
     private DateTime launchedAt;
     private string saveData = "";
@@ -36,6 +39,10 @@ public sealed class GameSession : IAsyncLifetime
 
     // Error lines logged between the game starting and the colony finishing loading
     public IReadOnlyList<string> StartupErrors { get; private set; } = Array.Empty<string>();
+
+    // Why the game's log cannot be relied on, or null when it can. The tests that look for errors
+    // look in the log, so with no log to read they would pass without having checked anything.
+    public string? LogUnreadable { get; private set; }
 
     public static string LogPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
@@ -110,7 +117,17 @@ public sealed class GameSession : IAsyncLifetime
         ColonyLoaded = !Server.WorldNames.IsEmpty;
         // Errors come in bursts, so let the rest of one be written before reading them
         await Task.Delay(3000);
-        StartupErrors = ErrorsIn(ReadLog());
+        var log = ReadLog();
+        StartupErrors = ErrorsIn(log);
+
+        // The server saw the mod sign in, so the log has to say so too. If it does not, what is
+        // being read is not the log of the game that was just started.
+        if (!Server.SecretsTried.IsEmpty && !log.Contains(SignedInLine))
+        {
+            LogUnreadable =
+                $"The mod signed in to the test server, but the game log at {LogPath} does not have its \"{SignedInLine}\" line. " +
+                "The in-game tests find errors by reading that log, so they cannot be trusted until it is found. Has RimWorld moved it?";
+        }
     }
 
     // What became of the game process, for the message of a test that stopped hearing from it
