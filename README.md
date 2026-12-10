@@ -79,7 +79,7 @@ A release is an upload of the built mod folder to the [Steam Workshop item](http
     `PublishedFileId.txt` is what makes the upload update the existing item. Without it Steam creates a new one.
 
 5. **Try it.** Start the game normally with this local copy active (not the Workshop one) and your own secret in the mod settings. The log should say `Successfully authenticated with server!` and `Provided a total of N valid commands to the server`.
-6. **Upload.** With Steam running as the owner and Development mode on, open Mods, select the local RimConnect and use the upload button. [The RimWorld wiki](https://rimworldwiki.com/wiki/Modding_Tutorials/Distribution) has screenshots.
+6. **Upload.** Start RimWorld through Steam, signed in as the owner, with Development mode on. Open Mods, select the local RimConnect, then `Advanced...` and `Update on Steam Workshop`. Signed in as any other account that entry is not in the menu at all. Do not delete `PublishedFileId.txt` to make it appear: the upload would then create a second Workshop item and leave every subscriber on the old one. [The RimWorld wiki](https://rimworldwiki.com/wiki/Modding_Tutorials/Distribution) has screenshots.
 7. **Afterwards.** Add an entry to the [changelog](https://github.com/Better-Scenes/RimConnect-mod/wiki/Changelog) and tag the commit that was released.
 
 ## How the code is laid out
