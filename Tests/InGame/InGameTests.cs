@@ -19,7 +19,11 @@ public class InGameTests(GameSession session) : IClassFixture<GameSession>
 
     private StubServer Server => session.Server;
 
-    private void RequireGame() => Assert.SkipWhen(session.Unavailable is not null, session.Unavailable ?? "");
+    private void RequireGame()
+    {
+        Assert.SkipWhen(session.Unavailable is not null, session.Unavailable ?? "");
+        Assert.True(session.LogUnreadable is null, session.LogUnreadable);
+    }
 
     private void RequireColony()
     {
