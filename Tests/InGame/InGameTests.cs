@@ -1,7 +1,11 @@
+using Xunit.Sdk;
+using Xunit.v3;
+
 namespace RimConnection.Tests.InGame;
 
 // Smoke tests in the real game. They start RimWorld once (see GameSession), so they need the
 // game installed and take a few minutes. Where it is not installed they are reported as skipped.
+[TestMethodOrderer(typeof(ColonyWreckingTestLast))]
 public class InGameTests(GameSession session) : IClassFixture<GameSession>
 {
     // Every category the mod offers, grouped by the kind of thing it does to the game. The order
@@ -237,4 +241,17 @@ public class InGameTests(GameSession session) : IClassFixture<GameSession>
             ? null
             : $"{family}: {errors.Count} errors logged while running {commands.Count} commands. The first few:\n  " + string.Join("\n  ", errors.Take(5));
     }
+}
+
+// The in-game tests share one colony, and the test that runs every command leaves it with raids,
+// mental breaks and fires still going. Left to itself xunit picks an order that is stable but not
+// one anyone chose, and nothing kept that test from running first. This holds it back
+// until the others have had a quiet colony.
+public sealed class ColonyWreckingTestLast : ITestMethodOrderer
+{
+    public IReadOnlyCollection<TTestMethod?> OrderTestMethods<TTestMethod>(IReadOnlyCollection<TTestMethod?> testMethods)
+        where TTestMethod : ITestMethod =>
+        testMethods
+            .OrderBy(method => method?.MethodName == nameof(InGameTests.Every_command_the_mod_offers_runs_in_the_game_without_an_error))
+            .ToList();
 }
