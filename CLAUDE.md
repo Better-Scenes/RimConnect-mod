@@ -6,7 +6,9 @@ C# mod for RimWorld. This repository is public; the RimConnect server and Twitch
 
 -   Build: `dotnet build Source/RimConnection/RimConnection.csproj -c Debug` with `RIMWORLD_BASE_PATH` set to the RimWorld folder. Needs the .NET 10 SDK. Output goes straight into `<RimWorld>\Mods\RimConnect`.
 -   Run: `RimWorld.exe -quicktest -savedatafolder=<scratch folder>`, adding `-Headless` for no window.
--   There are no unit tests. A change is checked by loading it in the game and reading `Player.log` (`%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`): no `ERROR` lines, and `Provided a total of N valid commands to the server` when a server is available.
+-   Test: `dotnet test --project Tests/RimConnection.Tests.csproj`. Unit tests and a build check run anywhere. The in-game smoke tests start RimWorld against a stand-in server (`Tests/InGame/`), need the game closed and port 8080 free, and take about seven minutes; add `--filter-not-namespace RimConnection.Tests.InGame` to leave them out. CI runs everything but the in-game tests.
+-   A change to what the mod does in game is checked by the in-game tests, then by reading `Player.log` (`%USERPROFILE%AppDataLocalLowLudeon StudiosRimWorld by Ludeon StudiosLogsPlayer.log`) for `ERROR` lines. A new action is covered automatically by the test that runs every command. Read "Tests" in `CONTRIBUTING.md` before adding or changing a test.
+-   The stand-in server answers what `API/RimConnectAPI.cs` asks. Change a request there and change `Tests/InGame/StubServer.cs` to match.
 
 ## Conventions
 
